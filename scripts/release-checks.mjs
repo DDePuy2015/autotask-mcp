@@ -5,7 +5,7 @@ import { resolve } from 'node:path';
 
 export const REPOSITORY = 'https://github.com/DDePuy2015/autotask-mcp';
 export const PROVENANCE_TYPE = 'https://slsa.dev/provenance/v0.2';
-export const BASE_DIGEST = 'sha256:16e22a550f3863206a3f701448c45f7912c6896a62de43add43bb9c86130c3e2';
+export const BASE_DIGEST = 'sha256:c61d3350ca158f233d0089b94230c2225bbad04cf25d7c7b9f7dd1a113ff8a75';
 const AMD64_BASE_DIGEST = 'b74031e546d7f4faf561d797ac1b76beccac856a042815ca77db4fd047581605';
 
 export function verifyRuntime(actual, expected) {
@@ -24,7 +24,7 @@ export function verifyProvenance(document, sourceSha) {
   const args = predicate.invocation?.parameters?.args ?? {};
   assert.ok(!Object.keys(args).some(key => /token|password|secret/i.test(key)), 'credential build arguments are forbidden');
   assert.ok(predicate.materials?.some(material =>
-    material.uri?.includes('pkg:docker/node@22.23.1-alpine3.24') &&
+    material.uri?.includes('pkg:docker/node@22.24.0-alpine3.24') &&
     [BASE_DIGEST.slice(7), AMD64_BASE_DIGEST].includes(material.digest?.sha256)), 'reviewed Node base material missing');
   return predicate;
 }

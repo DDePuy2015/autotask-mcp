@@ -11,7 +11,7 @@ const fixture = () => ({
   metadata: { 'https://mobyproject.org/buildkit@v1#metadata': { vcs: { revision: sha, source: `${REPOSITORY}.git` } } },
   buildConfig: { llbDefinition: [{}] },
   invocation: { parameters: { args: { 'build-arg:COMMIT_SHA': sha } } },
-  materials: [{ uri: 'pkg:docker/node@22.23.1-alpine3.24?platform=linux%2Famd64', digest: { sha256: BASE_DIGEST.slice(7) } }],
+  materials: [{ uri: 'pkg:docker/node@22.24.0-alpine3.24?platform=linux%2Famd64', digest: { sha256: BASE_DIGEST.slice(7) } }],
 });
 
 const signedFixture = predicate => ({
@@ -26,9 +26,9 @@ const signedFixture = predicate => ({
 });
 
 test('runtime pin is accepted; different patches and unsupported majors fail', () => {
-  verifyRuntime('22.23.1', '22.23.1');
+  verifyRuntime('22.24.0', '22.24.0');
   for (const actual of ['20.20.0', '22.22.0', '23.0.0', '26.0.0']) {
-    assert.throws(() => verifyRuntime(actual, '22.23.1'));
+    assert.throws(() => verifyRuntime(actual, '22.24.0'));
   }
 });
 
