@@ -3,6 +3,8 @@
 // to /mcp; without CORS headers the preflight fails and the connector reports
 // "Couldn't reach the MCP server."
 
+import type { Server } from 'node:http';
+import type { AddressInfo } from 'node:net';
 import { AutotaskMcpServer } from '../src/mcp/server.js';
 import { Logger } from '../src/utils/logger.js';
 import type { EnvironmentConfig } from '../src/utils/config.js';
@@ -26,20 +28,16 @@ function buildMcpConfig(): McpServerConfig {
   } as McpServerConfig;
 }
 
-// Pick a high port unlikely to collide; Jest runs workers serially within a file.
-function pickPort(): number {
-  return 39000 + Math.floor(Math.random() * 1000);
-}
-
 describe('HTTP transport CORS preflight', () => {
   let server: AutotaskMcpServer;
   let port: number;
 
   beforeEach(async () => {
-    port = pickPort();
     const logger = new Logger('error', 'simple');
-    server = new AutotaskMcpServer(buildMcpConfig(), logger, buildEnvConfig(port));
+    server = new AutotaskMcpServer(buildMcpConfig(), logger, buildEnvConfig(0));
     await server.start();
+    const listener = (server as unknown as { httpServer: Server }).httpServer;
+    port = (listener.address() as AddressInfo).port;
   });
 
   afterEach(async () => {

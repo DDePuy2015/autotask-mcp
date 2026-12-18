@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1
 # Reviewed Node runtime; both stages use the same immutable multi-platform base.
-FROM node:22.23.1-alpine3.24@sha256:16e22a550f3863206a3f701448c45f7912c6896a62de43add43bb9c86130c3e2 AS builder
+FROM node:22.24.0-alpine3.24@sha256:c61d3350ca158f233d0089b94230c2225bbad04cf25d7c7b9f7dd1a113ff8a75 AS builder
 
 # Build arguments
 ARG VERSION="unknown"
@@ -47,7 +47,7 @@ RUN if [ "${VERSION}" != "unknown" ]; then \
 RUN npm run build
 
 # Production stage
-FROM node:22.23.1-alpine3.24@sha256:16e22a550f3863206a3f701448c45f7912c6896a62de43add43bb9c86130c3e2 AS production
+FROM node:22.24.0-alpine3.24@sha256:c61d3350ca158f233d0089b94230c2225bbad04cf25d7c7b9f7dd1a113ff8a75 AS production
 
 # Pull latest Alpine package fixes (e.g. OpenSSL) even when the base layer is cached
 RUN apk -U upgrade --no-cache

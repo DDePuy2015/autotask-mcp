@@ -320,7 +320,15 @@ export class AutotaskMcpServer {
     });
 
     this.httpServer = createServer((req: IncomingMessage, res: ServerResponse) => {
-      const url = new URL(req.url || '/', `http://${req.headers.host || 'localhost'}`);
+      // Routing uses only the path. Avoid using client Host metadata as a URL base.
+      let url: URL;
+      try {
+        url = new URL(req.url || '/', 'http://localhost');
+      } catch {
+        res.writeHead(400, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ error: 'Bad request' }));
+        return;
+      }
 
       // CORS headers applied to every response so browser-based MCP clients
       // (e.g. claude.ai custom connectors) can reach the server. '*' is safe

@@ -327,9 +327,10 @@ export const TOOL_DEFINITIONS: McpTool[] = [
           description: 'Filter by active status (1=active, 0=inactive)'
         },
         page: {
-          type: 'number',
-          
-          minimum: 1
+          type: 'integer',
+          description: 'Page number (default 1, max 50); narrow filters for deeper results',
+          minimum: 1,
+          maximum: 50
         },
         pageSize: {
           type: 'number',
@@ -528,9 +529,10 @@ export const TOOL_DEFINITIONS: McpTool[] = [
           description: 'Filter tickets with activity on or after this date (ISO format)'
         },
         page: {
-          type: 'number',
-          
-          minimum: 1
+          type: 'integer',
+          description: 'Page number (default 1, max 50); narrow filters for deeper results',
+          minimum: 1,
+          maximum: 50
         },
         pageSize: {
           type: 'number',
@@ -1050,9 +1052,10 @@ export const TOOL_DEFINITIONS: McpTool[] = [
           description: 'Filter by project lead resource ID'
         },
         page: {
-          type: 'number',
-          
-          minimum: 1
+          type: 'integer',
+          description: 'Page number (default 1, max 50); narrow filters for deeper results',
+          minimum: 1,
+          maximum: 50
         },
         pageSize: {
           type: 'number',
@@ -1197,9 +1200,10 @@ export const TOOL_DEFINITIONS: McpTool[] = [
           description: 'Filter by resource type (1=Employee, 2=Contractor, 3=Temporary)'
         },
         page: {
-          type: 'number',
-          
-          minimum: 1
+          type: 'integer',
+          description: 'Page number (default 1, max 50); narrow filters for deeper results',
+          minimum: 1,
+          maximum: 50
         },
         pageSize: {
           type: 'number',
@@ -2726,11 +2730,7 @@ export const TOOL_DEFINITIONS: McpTool[] = [
           type: 'string',
           description: 'Filter items posted on or before this date (ISO format)'
         },
-        page: {
-          type: 'number',
-          
-          minimum: 1
-        },
+        page: { type: 'integer', minimum: 1, maximum: 50 },
         pageSize: {
           type: 'number',
           description: 'Max 500',
@@ -2783,11 +2783,7 @@ export const TOOL_DEFINITIONS: McpTool[] = [
           type: 'string',
           description: 'Filter approvals on or before this date (ISO format)'
         },
-        page: {
-          type: 'number',
-          
-          minimum: 1
-        },
+        page: { type: 'integer', minimum: 1, maximum: 50 },
         pageSize: {
           type: 'number',
           description: 'Max 500',
@@ -2835,11 +2831,7 @@ export const TOOL_DEFINITIONS: McpTool[] = [
           type: 'string',
           description: 'Filter entries worked on or before this date (ISO format)'
         },
-        page: {
-          type: 'number',
-          
-          minimum: 1
-        },
+        page: { type: 'integer', minimum: 1, maximum: 50 },
         pageSize: {
           type: 'number',
           description: 'Max 500',
@@ -3348,7 +3340,7 @@ export const TOOL_CATEGORIES: Record<string, { description: string; tools: strin
   },
   tickets: {
     description: 'Search, create, update tickets and manage ticket notes, attachments, charges, and audit history',
-    tools: ['autotask_search_tickets', 'autotask_get_ticket_details', 'autotask_create_ticket', 'autotask_update_ticket', 'autotask_get_ticket_note', 'autotask_search_ticket_notes', 'autotask_create_ticket_note', 'autotask_get_ticket_attachment', 'autotask_search_ticket_attachments', 'autotask_create_ticket_attachment', 'autotask_get_ticket_note_attachment', 'autotask_search_ticket_note_attachments', 'autotask_get_ticket_charge', 'autotask_search_ticket_charges', 'autotask_create_ticket_charge', 'autotask_update_ticket_charge', 'autotask_delete_ticket_charge', 'autotask_get_ticket_history', 'autotask_search_ticket_history']
+    tools: ['autotask_search_tickets', 'autotask_get_ticket_details', 'autotask_create_ticket', 'autotask_update_ticket', 'autotask_get_ticket_note', 'autotask_search_ticket_notes', 'autotask_create_ticket_note', 'autotask_get_ticket_attachment', 'autotask_search_ticket_attachments', 'autotask_create_ticket_attachment', 'autotask_get_ticket_note_attachment', 'autotask_search_ticket_note_attachments', 'autotask_get_ticket_charge', 'autotask_search_ticket_charges', 'autotask_create_ticket_charge', 'autotask_update_ticket_charge', 'autotask_delete_ticket_charge', 'autotask_get_ticket_history', 'autotask_search_ticket_history', 'autotask_search_ticket_checklist_items']
   },
   projects: {
     description: 'Search and create projects, tasks, phases, and project notes',
@@ -3360,7 +3352,7 @@ export const TOOL_CATEGORIES: Record<string, { description: string; tools: strin
   },
   financial: {
     description: 'Quotes, quote items, opportunities, invoices, and contracts',
-    tools: ['autotask_get_quote', 'autotask_search_quotes', 'autotask_create_quote', 'autotask_get_quote_item', 'autotask_search_quote_items', 'autotask_create_quote_item', 'autotask_update_quote_item', 'autotask_delete_quote_item', 'autotask_get_opportunity', 'autotask_search_opportunities', 'autotask_create_opportunity', 'autotask_search_invoices', 'autotask_search_contracts', 'autotask_get_contract', 'autotask_list_expiring_contracts', 'autotask_search_contract_services', 'autotask_search_contract_service_units', 'autotask_search_contract_service_bundles', 'autotask_search_contract_service_bundle_units', 'autotask_get_contract_recurring_lines', 'autotask_create_contract', 'autotask_create_contracts_bulk', 'autotask_update_contract', 'autotask_create_contract_service', 'autotask_update_contract_service']
+    tools: ['autotask_get_quote', 'autotask_search_quotes', 'autotask_create_quote', 'autotask_get_quote_item', 'autotask_search_quote_items', 'autotask_create_quote_item', 'autotask_update_quote_item', 'autotask_delete_quote_item', 'autotask_get_opportunity', 'autotask_search_opportunities', 'autotask_create_opportunity', 'autotask_search_invoices', 'autotask_get_invoice_details', 'autotask_search_contracts', 'autotask_get_contract', 'autotask_list_expiring_contracts', 'autotask_search_contract_services', 'autotask_search_contract_service_units', 'autotask_search_contract_service_bundles', 'autotask_search_contract_service_bundle_units', 'autotask_get_contract_recurring_lines', 'autotask_create_contract', 'autotask_create_contracts_bulk', 'autotask_update_contract', 'autotask_create_contract_service', 'autotask_update_contract_service']
   },
   products_and_services: {
     description: 'Products, services, and service bundles catalog',
