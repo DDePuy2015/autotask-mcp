@@ -4,7 +4,7 @@ This document provides comprehensive instructions for running the Autotask MCP S
 
 ## Summit fork release boundary
 
-Summit builds this fork with Node **22.23.1**, pinned in `.nvmrc` and both
+Summit builds this fork with Node **22.24.0**, pinned in `.nvmrc` and both
 Docker stages by the reviewed base digest. `npm ci --ignore-scripts` and
 production pruning run without dependency lifecycle scripts. Local validation
 must use that runtime; Node 20/26 and a different Node 22 patch are not release
