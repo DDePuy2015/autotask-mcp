@@ -2845,7 +2845,7 @@ export class AutotaskService {
       const items = await http.query<AutotaskBillingItem>(
         'BillingItems',
         filters.length > 0 ? filters : MATCH_ALL,
-        { maxRecords: pageSize }
+        { maxRecords: pageSize, page: options.page ?? 1 }
       );
       this.logger.info(`Retrieved ${items.length} billing items`);
       return items;
@@ -2882,7 +2882,7 @@ export class AutotaskService {
       const items = await http.query<AutotaskBillingItemApprovalLevel>(
         'BillingItemApprovalLevels',
         filters.length > 0 ? filters : MATCH_ALL,
-        { maxRecords: pageSize }
+        { maxRecords: pageSize, page: options.page ?? 1 }
       );
       this.logger.info(`Retrieved ${items.length} billing item approval levels`);
       return items;
@@ -2931,7 +2931,7 @@ export class AutotaskService {
       const items = await http.query<AutotaskTimeEntry>(
         'TimeEntries',
         filters.length > 0 ? filters : MATCH_ALL,
-        { maxRecords: pageSize }
+        { maxRecords: pageSize, page: options.page ?? 1 }
       );
       this.logger.info(`Retrieved ${items.length} time entries`);
       return items;

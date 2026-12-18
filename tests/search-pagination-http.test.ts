@@ -143,3 +143,18 @@ test('strict identity lookup rejects a cursor back to its initial query', async 
     .rejects.toThrow('repeated pagination cursor');
   expect(spy).toHaveBeenCalledTimes(1);
 });
+
+test.each([
+  ['BillingItems', 'searchBillingItems'],
+  ['BillingItemApprovalLevels', 'searchBillingItemApprovalLevels'],
+  ['TimeEntries', 'searchTimeEntries'],
+] as const)('%s follows its existing bounded cursor to page 2', async (entity, method) => {
+  const next = base + '/' + entity + '/query/next?paging=batch2';
+  const spy = jest.spyOn(globalThis, 'fetch')
+    .mockResolvedValueOnce(page([{ id: 1 }, { id: 2 }], next))
+    .mockResolvedValueOnce(page([{ id: 3 }, { id: 4 }]));
+  const rows = await new AutotaskService(config, logger)[method]({ page: 2, pageSize: 2 });
+  expect(rows.map(row => row.id)).toEqual([3, 4]);
+  expect(spy.mock.calls.map(([url]) => String(url))).toEqual([base + '/' + entity + '/query', next]);
+  expect(spy.mock.calls[0]?.[1]?.body).toBe(spy.mock.calls[1]?.[1]?.body);
+});
