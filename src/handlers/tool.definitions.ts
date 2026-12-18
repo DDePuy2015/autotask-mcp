@@ -2730,11 +2730,7 @@ export const TOOL_DEFINITIONS: McpTool[] = [
           type: 'string',
           description: 'Filter items posted on or before this date (ISO format)'
         },
-        page: {
-          type: 'number',
-          
-          minimum: 1
-        },
+        page: { type: 'integer', minimum: 1, maximum: 50 },
         pageSize: {
           type: 'number',
           description: 'Max 500',
@@ -2787,11 +2783,7 @@ export const TOOL_DEFINITIONS: McpTool[] = [
           type: 'string',
           description: 'Filter approvals on or before this date (ISO format)'
         },
-        page: {
-          type: 'number',
-          
-          minimum: 1
-        },
+        page: { type: 'integer', minimum: 1, maximum: 50 },
         pageSize: {
           type: 'number',
           description: 'Max 500',
@@ -2839,11 +2831,7 @@ export const TOOL_DEFINITIONS: McpTool[] = [
           type: 'string',
           description: 'Filter entries worked on or before this date (ISO format)'
         },
-        page: {
-          type: 'number',
-          
-          minimum: 1
-        },
+        page: { type: 'integer', minimum: 1, maximum: 50 },
         pageSize: {
           type: 'number',
           description: 'Max 500',
