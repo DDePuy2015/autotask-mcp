@@ -145,10 +145,12 @@ test('strict identity lookup rejects a cursor back to its initial query', async 
 });
 
 test.each([
-  ['BillingItems', 'searchBillingItems'],
-  ['BillingItemApprovalLevels', 'searchBillingItemApprovalLevels'],
-  ['TimeEntries', 'searchTimeEntries'],
-] as const)('%s follows its existing bounded cursor to page 2', async (entity, method) => {
+  ['BillingItems', 'searchBillingItems', 'autotask_search_billing_items'],
+  ['BillingItemApprovalLevels', 'searchBillingItemApprovalLevels', 'autotask_search_billing_item_approval_levels'],
+  ['TimeEntries', 'searchTimeEntries', 'autotask_search_time_entries'],
+] as const)('%s follows its existing bounded cursor to page 2', async (entity, method, tool) => {
+  expect(TOOL_DEFINITIONS.find(def => def.name === tool)?.inputSchema.properties.page)
+    .toMatchObject({ type: 'integer', minimum: 1, maximum: 50 });
   const next = base + '/' + entity + '/query/next?paging=batch2';
   const spy = jest.spyOn(globalThis, 'fetch')
     .mockResolvedValueOnce(page([{ id: 1 }, { id: 2 }], next))
